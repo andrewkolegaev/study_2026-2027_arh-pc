@@ -1,0 +1,33 @@
+name: Mirror to GitVerse
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push mirror to GitVerse
+        env:
+          GITVERSE_TOKEN: ${{ secrets.GITVERSE_TOKEN }}
+        run: |
+          if [ -z "$GITVERSE_TOKEN" ]; then
+            echo "::error::Add the GITVERSE_TOKEN secret in the repository settings."
+            exit 1
+          fi
+
+          git remote add gitverse "https://${GITVERSE_TOKEN}@gitverse.ru/avkolegaev/study_2026-2027_arh-pc.git"
+          git fetch --prune origin \
+            '+refs/heads/*:refs/mirror/heads/*' \
+            '+refs/tags/*:refs/tags/*'
+          git push --force --prune gitverse \
+            'refs/mirror/heads/*:refs/heads/*' \
+            'refs/tags/*:refs/tags/*'
