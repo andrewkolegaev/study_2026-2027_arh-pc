@@ -462,6 +462,22 @@ git clone --recursive https://github.com/yamadharma/course-directory-student-tem
   gh release create v1.0.0 -F ../release/CHANGELOG.md
   ```
 
+## Зеркало на GitVerse
+
+После каждого `git push` в GitHub workflow автоматически синхронизирует все
+ветки и теги с репозиторием
+[GitVerse](https://gitverse.ru/avkolegaev/study_2026-2027_arh-pc).
+Чтобы включить синхронизацию:
+
+1. Создайте в GitVerse токен с доступом к репозиториям и правом записи.
+2. В настройках репозитория GitHub откройте **Settings → Secrets and variables
+   → Actions → New repository secret**.
+3. Создайте секрет `GITVERSE_TOKEN` и сохраните в нём токен GitVerse.
+
+GitVerse будет точным зеркалом GitHub: ветки и теги, удалённые в GitHub, будут
+удалены и в GitVerse, а одноимённые ветки и теги будут обновляться в
+соответствии с GitHub.
+
 # Видео
 
 [![RuTube](https://pic.rutubelist.ru/video/2025-09-03/f3/71/f371923b6802db01d0bc4735586e7b95.jpg)](https://rutube.ru/video/90a6233297bc6de30acb3af992eaedc8/)
